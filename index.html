@@ -39,7 +39,6 @@
     <circle cx="22" cy="22" r="3.4" fill="#1E2611" stroke="#7E9A33" stroke-width=".8"/>
     <circle cx="20.8" cy="20.7" r=".95" fill="#fff" fill-opacity=".85"/>
   </symbol>
-  <symbol id="lt-lock" viewBox="0 0 12 12"><rect x="2.4" y="5.3" width="7.2" height="5.4" rx="1.4" fill="currentColor"/><path d="M4 5.5V4.1a2 2 0 0 1 4 0v1.4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
 </svg>
 
 <div class="intro" id="intro" role="presentation">
@@ -149,28 +148,21 @@
   <div class="story-steps" aria-hidden="true"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i></div>
 </section>
 
-<!-- ───────── TRIP(4日間の、みんなの フィルム。次の日の 9:00 に 1日ずつ ひらく) ───────── -->
+<!-- ───────── TRIP(いっしょに 行った日は、みんなの フィルムに。写真が 主役で、動きは なし) ───────── -->
 <section class="trip" id="trip" aria-labelledby="tripTitle">
-  <div class="wrap trip-inner">
+  <div class="wrap">
     <div class="trip-copy" data-reveal>
       <p class="kicker"><b>05</b>旅する</p>
       <h2 class="serif" id="tripTitle">For the <i>trip.</i></h2>
-      <p class="lead">旅のあいだだけの、みんなの フィルム。</p>
+      <p class="lead">いっしょに 行った日は、みんなの フィルムに。</p>
       <p class="note">撮った写真は、次の日の 9:00 に ひらく。</p>
     </div>
-    <div class="tripcard" id="tripCard" data-reveal style="--d:120ms" role="img" aria-label="Trip の 例。沖縄への 4日間の旅で、4人が 撮った写真が、次の日の 9:00 に 1日ずつ ひらいていく。">
-      <div class="tc-head" aria-hidden="true">
-        <div class="tc-title"><p class="tc-kick">Trip<span>12.20 — 12.23</span></p><p class="tc-name">沖縄</p></div>
-        <p class="tc-members"><i style="--c:#C8F25A">た</i><i style="--c:#F4A6C6">り</i><i style="--c:#F2D675">さ</i><i style="--c:#9AD0F5">ゆ</i><span>4人</span></p>
-      </div>
-      <ol class="tc-days" style="--t:2" aria-hidden="true">
-        <li class="tc-day is-open"><p class="tc-date"><b>20</b><span>SUN</span></p><div class="tc-tile" style="--k:0"><img src="assets/img/trip-1a.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#C8F25A">た</i></div><div class="tc-tile" style="--k:1"><img src="assets/img/trip-1b.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#9AD0F5">ゆ</i></div></li>
-        <li class="tc-day is-open"><p class="tc-date"><b>21</b><span>MON</span></p><div class="tc-tile" style="--k:0"><img src="assets/img/trip-2a.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#F4A6C6">り</i></div><div class="tc-tile" style="--k:1"><img src="assets/img/trip-2b.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#F2D675">さ</i></div></li>
-        <li class="tc-day is-sealed is-today"><p class="tc-date"><b>22</b><span>TUE</span></p><div class="tc-tile" style="--k:0"><img src="assets/img/trip-3a.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#9AD0F5">ゆ</i></div><div class="tc-tile" style="--k:1"><img src="assets/img/trip-3b.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#C8F25A">た</i></div></li>
-        <li class="tc-day is-empty"><p class="tc-date"><b>23</b><span>WED</span></p><div class="tc-tile" style="--k:0"><img src="assets/img/trip-4a.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#F4A6C6">り</i></div><div class="tc-tile" style="--k:1"><img src="assets/img/trip-4b.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#F2D675">さ</i></div></li>
-      </ol>
-      <p class="tc-status" aria-hidden="true"><i class="tc-dot"></i><b class="tc-when">12.22 TUE 9:00</b><span class="tc-msg">2日目が ひらきました</span></p>
-    </div>
+    <ul class="trips" aria-label="Trip の 例" data-reveal style="--d:120ms">
+      <li><figure><img src="assets/img/trip-hanami.webp" width="540" height="720" alt="満開の 桜と 川" loading="lazy" decoding="async"><figcaption><b>お花見</b><span>04.04 · 3人</span></figcaption></figure></li>
+      <li><figure><img src="assets/img/trip-hanabi.webp" width="540" height="720" alt="夕方の 空で 手持ち花火を 持つ 手" loading="lazy" decoding="async"><figcaption><b>花火</b><span>08.15 · 5人</span></figcaption></figure></li>
+      <li><figure><img src="assets/img/trip-live.webp" width="540" height="720" alt="ライブの ステージを スマホで 撮る 人" loading="lazy" decoding="async"><figcaption><b>ライブ</b><span>10.12 · 2人</span></figcaption></figure></li>
+      <li><figure><img src="assets/img/trip-okinawa.webp" width="540" height="720" alt="夕日の 海で 手を あげる 友だち" loading="lazy" decoding="async"><figcaption><b>沖縄</b><span>11.21 · 6人</span></figcaption></figure></li>
+    </ul>
   </div>
 </section>
 
