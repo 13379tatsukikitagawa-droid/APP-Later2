@@ -44,6 +44,22 @@
     clips.forEach(play);
   }
 
+  /* 紹介動画:再生ボタンを 押すまでは プレーヤーを 読みこまない(サムネイル画像だけ YouTube から 表示) */
+  const filmPlay = document.getElementById('filmPlay');
+  if (filmPlay) {
+    filmPlay.addEventListener('click', () => {
+      const id = filmPlay.dataset.yt;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+      f.title = 'Lattag 紹介動画';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      filmPlay.replaceWith(f);
+      f.focus();
+    });
+  }
+
   /* オープニング:写真が つぎつぎに とどいて、「Lattag」に なる */
   (() => {
     const $ = (id) => document.getElementById(id);

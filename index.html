@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lattag — 昨日を共有する SNS</title>
-<meta name="description" content="Lattag(ラッタグ)は、1日3こまだけ撮れる写真アプリ。撮った写真は、あしたの朝9:00まで見られません。ともだちと「きのう」を見せあおう。">
+<meta name="description" content="Lattag(ラッタグ)は、1日3枚だけ撮れる写真アプリ。撮った写真は、あしたの朝9:00まで見られません。ともだちと「きのう」を見せあおう。">
 <meta name="theme-color" content="#0B0C0D">
 <meta name="google-site-verification" content="48Kxb3Zw7NbD9rbTzalyflXOpHmfrkQe36rAK7agSgo">
 <link rel="canonical" href="https://lattag.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lattag">
 <meta property="og:title" content="Lattag — 昨日を共有する SNS">
-<meta property="og:description" content="1日3こま。撮った写真は、あしたの朝9:00まで見られない。ともだちと「きのう」を見せあう、写真アプリ。">
+<meta property="og:description" content="1日3枚。撮った写真は、あしたの朝9:00まで見られない。ともだちと「きのう」を見せあう、写真アプリ。">
 <meta property="og:url" content="https://lattag.app/">
 <meta property="og:image" content="https://lattag.app/assets/og.png">
 <meta property="og:locale" content="ja_JP">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800;900&family=Instrument+Serif:ital@1&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800;900&family=Barlow+Condensed:wght@600;700&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <link rel="preload" as="image" href="assets/video/hero.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
@@ -49,6 +49,7 @@
       <span class="brand-word">Lattag</span>
     </a>
     <nav class="nav" aria-label="メイン">
+      <a href="#film">Film</a>
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
       <a href="faq.html">FAQ</a>
@@ -71,11 +72,29 @@
   </div>
 </section>
 
+<!-- ───────── FILM(YouTube) ───────── -->
+<section class="section film" id="film" aria-labelledby="filmTitle">
+  <div class="wrap">
+    <header class="section-head center" data-reveal>
+      <p class="mono"><b>01</b> ・ Film</p>
+      <h2 id="filmTitle">Lattag の 1日を、<span class="nw">見る。</span></h2>
+    </header>
+    <div class="film-frame" data-reveal>
+      <button class="film-play" id="filmPlay" type="button" data-yt="Y0hCdCzL_IA" aria-label="紹介動画を 再生する(YouTube)">
+        <img class="film-thumb" src="https://i.ytimg.com/vi/Y0hCdCzL_IA/maxresdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/Y0hCdCzL_IA/hqdefault.jpg'}else{this.remove()}">
+        <span class="film-label" aria-hidden="true"><b>Lattag</b><i>Film ・ YouTube</i></span>
+        <span class="film-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      </button>
+    </div>
+    <p class="film-note" data-reveal><a href="https://youtu.be/Y0hCdCzL_IA" target="_blank" rel="noopener">YouTube で 見る <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a></p>
+  </div>
+</section>
+
 <!-- ───────── HOW ───────── -->
 <section class="section how" id="how" aria-labelledby="howTitle">
   <div class="wrap">
-    <header class="section-head" data-reveal>
-      <p class="mono"><b>01</b> ・ How it works</p>
+    <header class="section-head center" data-reveal>
+      <p class="mono"><b>02</b> ・ How it works</p>
       <h2 id="howTitle"><span class="nw">撮る。</span><span class="nw">待つ。</span><span class="nw">ひらく。</span></h2>
     </header>
     <ol class="steps">
@@ -94,10 +113,9 @@
     </ol>
 
     <dl class="rules" data-reveal>
-      <div><dt><b>3</b><span>こま</span></dt><dd>1日に 撮れる 数</dd></div>
-      <div><dt><b>9:00</b></dt><dd>あしたの朝に ひらく</dd></div>
-      <div><dt><b>7</b><span>日</span></dt><dd>写真が きえるまで</dd></div>
-      <div><dt><b>1</b><span>年</span></dt><dd>★ の 1枚が のこる</dd></div>
+      <div><dt><b>3</b><span>枚</span></dt><dd>1日に 撮れる 数</dd></div>
+      <div><dt><b>24:00</b></dt><dd>撮れるのは、その日の うちだけ</dd></div>
+      <div><dt><b>9:00</b></dt><dd>あしたの朝、みんな いっしょに ひらく</dd></div>
     </dl>
   </div>
 </section>
@@ -105,41 +123,52 @@
 <!-- ───────── FEATURES ───────── -->
 <section class="section features" id="features" aria-labelledby="featuresTitle">
   <div class="wrap">
-    <header class="section-head" data-reveal>
-      <p class="mono"><b>02</b> ・ Features</p>
-      <h2 id="featuresTitle">だれと 見る?</h2>
+    <header class="section-head center" data-reveal>
+      <p class="mono"><b>03</b> ・ Features</p>
+      <h2 id="featuresTitle">きのうを、<span class="nw">だれと 見る?</span></h2>
     </header>
 
-    <div class="bento">
-      <article class="card card-wide" data-reveal>
-        <div class="card-text">
-          <p class="mono">Friends</p>
-          <h3>撮った人だけが、<span class="nw">見られる。</span></h3>
-        </div>
-        <div class="card-shot"><div class="phone"><img src="assets/img/screen-friends.webp" width="660" height="1428" alt="Friends の 画面" loading="lazy" decoding="async"></div></div>
-      </article>
-      <article class="card" data-reveal style="--d:90ms">
-        <div class="card-text">
-          <p class="mono">Groups</p>
-          <h3>いつもの なかまと。</h3>
-        </div>
-        <div class="card-shot"><div class="phone"><img src="assets/img/screen-group.webp" width="660" height="1428" alt="グループの 部屋の 画面" loading="lazy" decoding="async"></div></div>
-      </article>
-      <article class="card" data-reveal>
-        <div class="card-text">
-          <p class="mono">Mondo</p>
-          <h3>世界の きのう。</h3>
-        </div>
-        <div class="card-shot"><div class="phone"><video data-play src="assets/video/app-mondo.mp4" poster="assets/video/app-mondo.webp" width="600" height="1298" muted loop playsinline preload="none" aria-label="Mondo の 画面。地球の うえに 世界の きのうが ならぶ"></video></div></div>
-      </article>
-      <article class="card card-wide" data-reveal style="--d:90ms">
-        <div class="card-text">
-          <p class="mono">Me</p>
-          <h3>のこすのは、<span class="nw">1日 1枚。</span></h3>
-        </div>
-        <div class="card-shot"><div class="phone"><video data-play src="assets/video/app-me.mp4" poster="assets/video/app-me.webp" width="600" height="1298" muted loop playsinline preload="none" aria-label="ME の 画面。1週間を まとめた Recap"></video></div></div>
-      </article>
-    </div>
+    <article class="row" data-reveal>
+      <div class="row-text">
+        <p class="mono">Friends</p>
+        <h3>9:00、<span class="nw">いっしょに ひらく。</span></h3>
+        <p>撮って、友だちを 招待。<span class="nw">あしたの朝、</span><span class="nw">同じ時間に ひらきます。</span></p>
+      </div>
+      <div class="row-visual">
+        <div class="phone"><video data-play src="assets/video/app-home.mp4" poster="assets/video/app-home.webp" width="600" height="1298" muted loop playsinline preload="none" aria-label="ホーム画面。まんなかの チェキに「9:00、だれと見る?」"></video></div>
+        <img class="float-card card-lock" src="assets/img/card-lock.webp" width="782" height="408" alt="ロック画面の 通知「たつきとの写真が ひらきました」" loading="lazy" decoding="async">
+      </div>
+    </article>
+
+    <article class="row rev" data-reveal>
+      <div class="row-text">
+        <p class="mono">Profile</p>
+        <h3>わたしの、<span class="nw">フィルム。</span></h3>
+        <p>撮った数より、<span class="nw">待った時間。</span><span class="nw">数を くらべない プロフィール。</span></p>
+      </div>
+      <div class="row-visual"><div class="phone"><img src="assets/img/screen-profile.webp" width="600" height="1299" alt="自分の プロフィール画面" loading="lazy" decoding="async"></div></div>
+    </article>
+
+    <article class="row" data-reveal>
+      <div class="row-text">
+        <p class="mono">Connect</p>
+        <h3>@ID で、<span class="nw">つながる。</span></h3>
+        <p>名前では さがせません。<span class="nw">@ID を ぜんぶ 知っている 人だけ。</span></p>
+        <ul class="chips" aria-label="つながる 方法"><li>@ID</li><li>QR</li><li>リンク</li><li>ストーリー</li></ul>
+      </div>
+      <div class="row-visual"><div class="phone"><img src="assets/img/screen-find.webp" width="600" height="1299" alt="@ID で 友だちを さがす 画面" loading="lazy" decoding="async"></div></div>
+    </article>
+
+    <article class="row rev" data-reveal>
+      <div class="row-text">
+        <p class="mono">Trip</p>
+        <h3>旅のあいだだけの、<span class="nw">フィルム。</span></h3>
+        <p>行く人を、<span class="nw">搭乗券で 招待。</span><span class="nw">旅先の 1日も、つぎの朝に ひらく。</span></p>
+      </div>
+      <div class="row-visual pass-stage">
+        <img class="pass" src="assets/img/card-trip.webp" width="677" height="316" alt="Trip の 招待カード。沖縄 12.20〜12.23、4 DAYS の 搭乗券" loading="lazy" decoding="async">
+      </div>
+    </article>
   </div>
 </section>
 

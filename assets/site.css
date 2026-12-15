@@ -20,7 +20,7 @@
 
   --f-jp: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
   --f-en: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --f-serif: 'Instrument Serif', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --f-num: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --f-mono: 'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -98,7 +98,6 @@ p { text-wrap: pretty; }
 }
 .mono b { color: var(--lime); font-weight: 400; }
 
-.serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
 
 /* ───────── ボタン ───────── */
 .btn {
