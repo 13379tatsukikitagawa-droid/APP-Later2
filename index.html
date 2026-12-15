@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lattag — 昨日を共有する SNS</title>
-<meta name="description" content="Lattag(ラッタグ)は、1日3枚だけ撮れる写真アプリ。撮った写真は、あしたの朝9:00まで見られません。ともだちと「きのう」を見せあおう。">
-<meta name="theme-color" content="#0B0C0D">
+<meta name="description" content="Lattag(ラッタグ)は、1日3枚だけ撮れる写真アプリ。撮った写真は、あしたの朝 9:00 に 友だちと同時にひらきます。">
+<meta name="theme-color" content="#000000">
 <meta name="google-site-verification" content="48Kxb3Zw7NbD9rbTzalyflXOpHmfrkQe36rAK7agSgo">
 <link rel="canonical" href="https://lattag.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lattag">
 <meta property="og:title" content="Lattag — 昨日を共有する SNS">
-<meta property="og:description" content="1日3枚。撮った写真は、あしたの朝9:00まで見られない。ともだちと「きのう」を見せあう、写真アプリ。">
+<meta property="og:description" content="1日3枚。撮った写真は、あしたの朝 9:00 に 友だちと同時にひらく。">
 <meta property="og:url" content="https://lattag.app/">
 <meta property="og:image" content="https://lattag.app/assets/og.png">
 <meta property="og:locale" content="ja_JP">
@@ -20,8 +20,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+JP:wght@400;700;900&family=Space+Mono:wght@400;700&family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&text=Lattag&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&text=%E6%B2%96%E7%B8%84%E3%81%9F%E3%81%A4%E3%81%8D&display=swap">
 <link rel="preload" as="image" href="assets/video/hero.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
@@ -29,6 +30,17 @@
 </head>
 <body>
 <a class="skip" href="#main">本文へ スキップ</a>
+
+<!-- アプリの アイコン(ライムの 角丸 + # + レンズ) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="lt-icon" viewBox="0 0 44 44">
+    <rect width="44" height="44" rx="10.5" fill="#C8F25A"/>
+    <g stroke="#0B0D06" stroke-width="4.4" stroke-linecap="round"><path d="M17 10.5v23M27 10.5v23M10.5 17h23M10.5 27h23"/></g>
+    <circle cx="22" cy="22" r="5.7" fill="#0B0D06"/>
+    <circle cx="22" cy="22" r="3.4" fill="#1E2611" stroke="#7E9A33" stroke-width=".8"/>
+    <circle cx="20.8" cy="20.7" r=".95" fill="#fff" fill-opacity=".85"/>
+  </symbol>
+</svg>
 
 <div class="intro" id="intro" role="presentation">
   <div class="intro-stage" id="introStage" aria-hidden="true"></div>
@@ -46,7 +58,7 @@
 <header class="site-header" id="header">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Lattag トップへ">
-      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#C8F25A"/><g stroke="#0B0C0D" stroke-width="4.4" stroke-linecap="round"><path d="M17 11.5v21M27 11.5v21M11.5 17h21M11.5 27h21"/></g></svg>
+      <svg class="brand-mark" aria-hidden="true"><use href="#lt-icon"/></svg>
       <span class="brand-word">Lattag</span>
     </a>
     <nav class="nav" aria-label="メイン">
@@ -60,90 +72,162 @@
 
 <main id="main">
 
-<!-- ───────── HERO ───────── -->
+<!-- ───────── HERO(アプリの 最初の 画面と おなじ 並び) ───────── -->
 <section class="hero" id="hero">
   <video class="hero-video" id="heroVideo" poster="assets/video/hero.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true">
     <source src="assets/video/hero-sm.mp4" type="video/mp4" media="(max-width: 760px)">
     <source src="assets/video/hero.mp4" type="video/mp4">
   </video>
-  <canvas class="hero-gl" id="heroGL" aria-hidden="true"></canvas>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <p class="hero-mark" id="heroMark" aria-hidden="true">Lattag</p>
-    <h1><span class="line"><span>昨日を共有する SNS</span></span></h1>
+    <p class="hero-take" aria-hidden="true">First <i>Take</i><b>.</b></p>
+    <h1>昨日を共有する SNS</h1>
     <a class="hero-link" href="https://testflight.apple.com/join/Ky1zxt9T" target="_blank" rel="noopener">TestFlight で ためす
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a>
   </div>
 </section>
 
-<!-- ───────── STORY(スマホは 1台のまま、中身だけ 変わる) ───────── -->
-<section class="story" id="how" aria-label="Lattag の つかいかた" data-i="0">
-  <div class="story-stage" aria-hidden="true">
-    <div class="device" id="device">
-      <div class="phone">
-        <div class="screens">
-          <video class="scr is-on" data-i="0" src="assets/video/app-shoot.mp4" poster="assets/video/app-shoot.webp" muted loop playsinline preload="auto" aria-label="撮影の 画面"></video>
-          <video class="scr" data-i="1" src="assets/video/app-home.mp4" poster="assets/video/app-home.webp" muted loop playsinline preload="none" aria-label="ホーム画面。まんなかの チェキは まだ 見えない"></video>
-          <div class="scr lock" data-i="2" role="img" aria-label="朝 9:00 の ロック画面。きのうの 写真が ひらいた 通知">
-            <i class="lock-island"></i>
-            <p class="lock-date" id="lockDate">12月16日 火曜日</p>
-            <p class="lock-time">9:00</p>
-            <div class="noti"><i class="noti-ico">#</i><p><b>LATTAG ・ いま</b><span>きのうの 写真が、ひらきました</span></p></div>
+<!-- ───────── HOW IT WORKS(スマホは 1台。本物の 画面が 切りかわる) ───────── -->
+<section class="story" id="how" aria-labelledby="howTitle" data-i="0">
+  <div class="story-pin">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <h2 class="sr-only" id="howTitle">Lattag の しくみ</h2>
+        <article class="beat is-on" data-i="0">
+          <p class="kicker"><b>01</b>撮る</p>
+          <h3 class="serif">Today’s <i>film.</i></h3>
+          <p class="lead">1日 3枚。24:00 まで。</p>
+          <p class="note">撮った写真は、その場では 見られない。</p>
+        </article>
+        <article class="beat" data-i="1">
+          <p class="kicker"><b>02</b>待つ</p>
+          <h3 class="serif">Open it <i>together.</i></h3>
+          <p class="lead">きょうの1枚は、あしたの 9:00 に 同時にひらく。</p>
+          <p class="note">封をして、9:00 まで だれも 見ない。</p>
+        </article>
+        <article class="beat" data-i="2">
+          <p class="kicker"><b>03</b>ひらく</p>
+          <h3 class="serif">First <i>Take.</i></h3>
+          <p class="lead">毎朝 9:00 から、友だちの First&nbsp;Take&nbsp;が 届く。</p>
+          <p class="note">1枚撮ると、きのうの1枚が ひらく。</p>
+        </article>
+        <article class="beat" data-i="3">
+          <p class="kicker"><b>04</b>つながる</p>
+          <h3 class="serif">Find your <i>people.</i></h3>
+          <p class="lead">LINE・リンク・QR で、友だちを よぶ。</p>
+          <p class="note">ストーリーから来た人は、あなたが 承認してから。</p>
+        </article>
+      </div>
+
+      <div class="device" id="device" aria-hidden="true">
+        <div class="phone">
+          <div class="screens">
+            <img class="scr is-on" data-i="0" src="assets/img/scr-film.webp" width="720" height="1558" alt="" decoding="async">
+            <img class="scr" data-i="1" src="assets/img/scr-sealed.webp" width="720" height="1558" alt="" loading="lazy" decoding="async">
+            <div class="scr lock" data-i="2">
+              <img class="lock-wall" src="assets/img/lock-wall.webp" width="720" height="1558" alt="" loading="lazy" decoding="async">
+              <div class="lock-top">
+                <p class="lock-date" id="lockDate">12月16日 水曜日</p>
+                <p class="lock-time">9:00</p>
+              </div>
+              <div class="noti">
+                <svg class="noti-ico"><use href="#lt-icon"/></svg>
+                <div class="noti-t"><p class="noti-h"><b>Lattag</b><span>いま</span></p><p>たつきとの写真が ひらきました</p></div>
+              </div>
+              <i class="lock-btn l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8.2 3h7.6L14.4 8v12a1.2 1.2 0 0 1-1.2 1.2h-2.4A1.2 1.2 0 0 1 9.6 20V8z"/></svg></i>
+              <i class="lock-btn r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.6l1.6-2.2h5.6L16.4 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="13" r="3.4"/></svg></i>
+              <i class="lock-bar"></i>
+            </div>
+            <img class="scr" data-i="3" src="assets/img/scr-people.webp" width="720" height="1558" alt="" loading="lazy" decoding="async">
           </div>
-          <img class="scr" data-i="3" src="assets/img/screen-find.webp" width="600" height="1299" alt="@ID で 友だちを さがす 画面" loading="lazy" decoding="async">
-          <img class="scr" data-i="4" src="assets/img/screen-trip.webp" width="600" height="1299" alt="Trip の 招待カードを 送った 画面" loading="lazy" decoding="async">
+          <i class="island"></i>
         </div>
       </div>
-      <div class="props">
-        <span class="pz" style="--dp:.6"><span class="prop tag" data-i="0">#放課後</span></span>
-        <span class="pz" style="--dp:1"><span class="prop counter" data-i="0"><i></i><i></i><i></i><b>3</b></span></span>
-        <span class="pz" style="--dp:.8"><figure class="prop cheki blank" data-i="1"><span class="w"></span><figcaption>9:00、だれと見る?</figcaption><i class="d stamp" data-today></i></figure></span>
-        <span class="pz" style="--dp:1.2"><span class="prop tape" data-i="2">9:00</span></span>
-        <span class="pz" style="--dp:.7"><figure class="prop cheki c1" data-i="2"><span class="w"><img src="assets/intro/ph-4823.jpg" alt="" loading="lazy" decoding="async"></span><figcaption>帰り道</figcaption><i class="d stamp"></i></figure></span>
-        <span class="pz" style="--dp:1.1"><figure class="prop cheki c2" data-i="2"><span class="w"><img src="assets/intro/ph-42292.jpg" alt="" loading="lazy" decoding="async"></span><figcaption>放課後</figcaption><i class="d stamp"></i></figure></span>
-        <span class="pz" style="--dp:.9"><span class="prop handle" data-i="3"><i>@</i>yui_0412</span></span>
-        <span class="pz" style="--dp:.5"><img class="prop pass" data-i="4" src="assets/img/card-trip.webp" width="677" height="316" alt="" loading="lazy" decoding="async"></span>
+    </div>
+  </div>
+  <div class="story-steps" aria-hidden="true"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i></div>
+</section>
+
+<!-- ───────── TRIP(旅の パス) ───────── -->
+<section class="trip" id="trip" aria-labelledby="tripTitle">
+  <div class="wrap trip-inner">
+    <div class="trip-copy" data-reveal>
+      <p class="kicker"><b>05</b>旅する</p>
+      <h2 class="serif" id="tripTitle">For the <i>trip.</i></h2>
+      <p class="lead">旅のあいだだけの、みんなの フィルム。</p>
+      <p class="note">撮った写真は、次の日の 9:00 に ひらく。</p>
+    </div>
+    <div class="pass-wrap" data-reveal style="--d:120ms">
+      <div class="pass-tilt" id="passTilt">
+        <i class="pass-back" aria-hidden="true"></i>
+        <div class="pass" role="img" aria-label="Trip の パス。沖縄、12月20日から23日までの 4日間。メンバーは 4人。写真は 毎朝 9:00 に ひらく。">
+          <div class="pass-main" aria-hidden="true">
+            <p class="pass-label">LATTAG · TRIP PASS</p>
+            <p class="pass-place">沖縄</p>
+            <div class="pass-dates">
+              <p><b>12.20</b><span>SUN</span></p>
+              <span class="pass-line"><i>4 DAYS</i></span>
+              <p class="r"><b>12.23</b><span>WED</span></p>
+            </div>
+            <div class="pass-meta">
+              <p><span>FROM</span><b class="hand">たつき</b></p>
+              <p><span>MEMBERS</span><b>4</b></p>
+              <p><span>OPENS</span><b>9:00 DAILY</b></p>
+            </div>
+          </div>
+          <div class="pass-stub" aria-hidden="true">
+            <span class="pass-badge">#</span>
+            <span class="pass-year">2026</span>
+            <span class="pass-code"></span>
+          </div>
+          <i class="pass-glare" aria-hidden="true"></i>
+        </div>
       </div>
     </div>
-    <ol class="frames"><li class="is-on"></li><li></li><li></li><li></li><li></li></ol>
-    <p class="story-cap" id="storyCap"><b></b><span></span></p>
-  </div>
-
-  <div class="beats">
-    <article class="beat is-on" data-i="0"><p class="mono"><b>01</b> / 05</p><h2>撮る。</h2><p>1日 <span class="num">3</span>枚。<span class="num">24:00</span> まで。</p></article>
-    <article class="beat" data-i="1"><p class="mono"><b>02</b> / 05</p><h2>待つ。</h2><p>撮った写真は、まだ 見えない。</p></article>
-    <article class="beat" data-i="2"><p class="mono"><b>03</b> / 05</p><h2><span class="num">9:00</span>、ひらく。</h2><p>みんなの きのうが、いっせいに。</p></article>
-    <article class="beat" data-i="3"><p class="mono"><b>04</b> / 05</p><h2>友だちと。</h2><p>@ID・QR・リンクで つながる。</p></article>
-    <article class="beat" data-i="4"><p class="mono"><b>05</b> / 05</p><h2>旅は、Trip で。</h2><p>旅のあいだだけの フィルム。</p></article>
   </div>
 </section>
 
-<!-- ───────── FILM(横長の チェキに 紹介動画) ───────── -->
-<section class="film" id="film" aria-label="紹介動画">
+<!-- ───────── 安心のために ───────── -->
+<section class="safe" aria-labelledby="safeTitle">
   <div class="wrap">
-    <figure class="wide" data-reveal>
-      <span class="tape wide-tape" aria-hidden="true">9:00</span>
-      <div class="film-frame">
-        <button class="film-play" id="filmPlay" type="button" data-yt="Y0hCdCzL_IA" aria-label="紹介動画を 再生する(YouTube)">
-          <img class="film-thumb" src="https://i.ytimg.com/vi/Y0hCdCzL_IA/maxresdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/Y0hCdCzL_IA/hqdefault.jpg'}else{this.remove()}">
-          <span class="film-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
-        </button>
-      </div>
-      <figcaption><span class="hand">Lattag の 1日</span><span class="stamp" data-today></span></figcaption>
-    </figure>
-    <p class="film-note" data-reveal><a href="https://youtu.be/Y0hCdCzL_IA" target="_blank" rel="noopener">YouTube で 見る <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a></p>
+    <h2 class="kicker safe-title" id="safeTitle" data-reveal>安心のために</h2>
+    <ul class="safe-list">
+      <li data-reveal><span>Your choice</span><p>公開するかは、1枚ずつ えらべる。</p></li>
+      <li data-reveal style="--d:80ms"><span>City level</span><p>位置は、市区町村まで。</p></li>
+      <li data-reveal style="--d:160ms"><span>13+</span><p>13歳から つかえる。</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───────── FILM(紹介動画) ───────── -->
+<section class="film" id="film" aria-labelledby="filmTitle">
+  <div class="wrap">
+    <div class="film-head" data-reveal>
+      <p class="kicker">Film</p>
+      <h2 class="serif" id="filmTitle">Meet <i>Lattag.</i></h2>
+    </div>
+    <div class="film-frame" data-reveal style="--d:100ms">
+      <button class="film-play" id="filmPlay" type="button" data-yt="Y0hCdCzL_IA" aria-label="紹介動画を 再生する(YouTube)">
+        <img class="film-thumb" src="https://i.ytimg.com/vi/Y0hCdCzL_IA/maxresdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/Y0hCdCzL_IA/hqdefault.jpg'}else{this.remove()}">
+        <span class="film-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.8v12.4L18.6 12z" fill="currentColor"/></svg></span>
+      </button>
+    </div>
+    <p class="film-note" data-reveal><span>紹介動画</span><a href="https://youtu.be/Y0hCdCzL_IA" target="_blank" rel="noopener">YouTube で 見る <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a></p>
   </div>
 </section>
 
 <!-- ───────── FINALE ───────── -->
 <section class="finale" id="get" aria-labelledby="finaleTitle">
   <div class="wrap finale-inner">
-    <p class="big" id="big" aria-hidden="true">9:00</p>
-    <h2 id="finaleTitle" data-reveal>またあした、9:00 に。</h2>
-    <div data-reveal style="--d:90ms">
-      <a class="pill" href="https://testflight.apple.com/join/Ky1zxt9T" target="_blank" rel="noopener"><i class="pill-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l3.2 7.6M21 12l-8 3.2M12 21l-3.2-7.6M3 12l8-3.2M5.6 5.6l7.3 4.6M18.4 18.4l-7.3-4.6"/></svg></i><span>TestFlight で ためす</span></a>
+    <h2 class="serif" id="finaleTitle" data-reveal>9:00, <i>together.</i></h2>
+    <p class="lead" data-reveal style="--d:80ms">またあした、9:00 に。</p>
+    <!-- アプリの 下に ある バーと おなじもの。つぎに ひらくまでの 時間 -->
+    <p class="filmbar" data-reveal style="--d:160ms"><span class="fb-slots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="fb-label">9:00 に ひらく</span><span class="sr-only">まで あと</span><span class="fb-time" id="countdown">--</span></p>
+    <div class="finale-cta" data-reveal style="--d:220ms">
+      <a class="cta" href="https://testflight.apple.com/join/Ky1zxt9T" target="_blank" rel="noopener">TestFlight で ためす<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a>
+      <p class="finale-meta"><span>iPhone</span><span>Beta</span><span>13歳以上</span></p>
     </div>
-    <p class="mono finale-note" data-reveal style="--d:160ms">iPhone ・ Beta</p>
   </div>
 </section>
 
@@ -153,7 +237,7 @@
   <div class="wrap">
     <div class="footer-top">
       <a class="brand" href="./" aria-label="Lattag トップへ">
-        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#C8F25A"/><g stroke="#0B0C0D" stroke-width="4.4" stroke-linecap="round"><path d="M17 11.5v21M27 11.5v21M11.5 17h21M11.5 27h21"/></g></svg>
+        <svg class="brand-mark" aria-hidden="true"><use href="#lt-icon"/></svg>
         <span class="brand-word">Lattag</span>
       </a>
       <nav class="footer-links" aria-label="フッター">
