@@ -2,7 +2,6 @@
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const root = document.documentElement;
   const pad2 = (n) => String(n).padStart(2, '0');
   const stampOf = (d) => `'${String(d.getFullYear()).slice(2)} ${pad2(d.getMonth() + 1)} ${pad2(d.getDate())}`;
@@ -68,28 +67,62 @@
     set(0);
   }
 
-  /* ───── TRIP の パス:マウスに あわせて 少し かたむく(マウスの ときだけ) ───── */
-  const tilt = document.getElementById('passTilt');
-  if (tilt && finePointer.matches && !reduce.matches) {
-    const area = tilt.parentElement;
-    let raf = 0; let last = null;
-    const apply = () => {
-      raf = 0;
-      if (!last) return;
-      const r = area.getBoundingClientRect();
-      const x = Math.min(Math.max((last.clientX - r.left) / r.width - 0.5, -0.5), 0.5);
-      const y = Math.min(Math.max((last.clientY - r.top) / r.height - 0.5, -0.5), 0.5);
-      tilt.style.setProperty('--ry', `${(x * 14).toFixed(2)}deg`);
-      tilt.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
-      tilt.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
-      tilt.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
+  /* ───── TRIP:4人の 4日分の 写真が、次の日の 9:00 に 1日ずつ ひらく ─────
+     ・見えている あいだだけ 時間で 進む(スクロールとは 連動しない)
+     ・動きを減らす 設定の ときは、HTML の まま(2日目まで ひらいた 場面)で 止めておく */
+  const trip = document.getElementById('tripCard');
+  if (trip && !reduce.matches && 'IntersectionObserver' in window) {
+    const days = [...trip.querySelectorAll('.tc-day')];
+    const grid = trip.querySelector('.tc-days');
+    const status = trip.querySelector('.tc-status');
+    const dot = trip.querySelector('.tc-dot');
+    const when = trip.querySelector('.tc-when');
+    const msg = trip.querySelector('.tc-msg');
+    const E = 'is-empty', S = 'is-sealed', O = 'is-open';
+    const STEPS = [
+      { s: [E, E, E, E], t: 0, when: '12.20 SUN', msg: '旅が はじまる', hold: 1500 },
+      { s: [S, E, E, E], t: 0, when: '12.20 SUN', msg: '撮った写真は、まだ 見られない', hold: 3000 },
+      { s: [O, S, E, E], t: 1, when: '12.21 MON 9:00', msg: '1日目が ひらきました', hold: 3300 },
+      { s: [O, O, S, E], t: 2, when: '12.22 TUE 9:00', msg: '2日目が ひらきました', hold: 3300 },
+      { s: [O, O, O, S], t: 3, when: '12.23 WED 9:00', msg: '3日目が ひらきました', hold: 3300 },
+      { s: [O, O, O, O], t: -1, when: '12.24 THU 9:00', msg: 'ぜんぶ ひらきました', hold: 5600 },
+    ];
+    let i = 0; let timer = 0; let swapT = 0; let inView = false;
+    const show = (st, quiet) => {
+      days.forEach((d, n) => {
+        d.classList.remove(E, S, O, 'is-today');
+        d.classList.add(st.s[n]);
+        if (n === st.t) d.classList.add('is-today');
+      });
+      grid.style.setProperty('--t', Math.max(st.t, 0));
+      trip.classList.toggle('is-done', st.t < 0);
+      clearTimeout(swapT);
+      if (quiet) { when.textContent = st.when; msg.textContent = st.msg; status.classList.remove('swap'); return; }
+      status.classList.add('swap');
+      swapT = setTimeout(() => {
+        when.textContent = st.when; msg.textContent = st.msg;
+        status.classList.remove('swap');
+        dot.classList.remove('ping'); void dot.offsetWidth; dot.classList.add('ping');
+      }, 300);
     };
-    area.addEventListener('pointerenter', () => tilt.classList.add('is-live'));
-    area.addEventListener('pointermove', (e) => { last = e; if (!raf) raf = requestAnimationFrame(apply); });
-    area.addEventListener('pointerleave', () => {
-      last = null; tilt.classList.remove('is-live');
-      tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg');
-    });
+    const step = () => {
+      i = (i + 1) % STEPS.length;
+      show(STEPS[i]);
+      timer = setTimeout(step, STEPS[i].hold);
+    };
+    const resume = () => { if (!timer && inView && !document.hidden) timer = setTimeout(step, i === 0 ? 500 : 1200); };
+    const pause = () => { clearTimeout(timer); timer = 0; };
+
+    // はじめは 空の 枠から(切りかえの 一瞬は 動かさない)
+    trip.classList.add('tc-run', 'tc-instant');
+    show(STEPS[0], true);
+    requestAnimationFrame(() => requestAnimationFrame(() => trip.classList.remove('tc-instant')));
+
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) resume(); else pause();
+    }, { threshold: 0.35 }).observe(trip);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else resume(); });
   }
 
   /* ───── つぎの 9:00 までの 時間(アプリの 下の バーと おなじ 表示) ───── */

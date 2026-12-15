@@ -22,7 +22,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&text=Lattag&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&text=%E6%B2%96%E7%B8%84%E3%81%9F%E3%81%A4%E3%81%8D&display=swap">
 <link rel="preload" as="image" href="assets/video/hero.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
@@ -40,6 +39,7 @@
     <circle cx="22" cy="22" r="3.4" fill="#1E2611" stroke="#7E9A33" stroke-width=".8"/>
     <circle cx="20.8" cy="20.7" r=".95" fill="#fff" fill-opacity=".85"/>
   </symbol>
+  <symbol id="lt-lock" viewBox="0 0 12 12"><rect x="2.4" y="5.3" width="7.2" height="5.4" rx="1.4" fill="currentColor"/><path d="M4 5.5V4.1a2 2 0 0 1 4 0v1.4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
 </svg>
 
 <div class="intro" id="intro" role="presentation">
@@ -149,7 +149,7 @@
   <div class="story-steps" aria-hidden="true"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i></div>
 </section>
 
-<!-- ───────── TRIP(旅の パス) ───────── -->
+<!-- ───────── TRIP(4日間の、みんなの フィルム。次の日の 9:00 に 1日ずつ ひらく) ───────── -->
 <section class="trip" id="trip" aria-labelledby="tripTitle">
   <div class="wrap trip-inner">
     <div class="trip-copy" data-reveal>
@@ -158,32 +158,18 @@
       <p class="lead">旅のあいだだけの、みんなの フィルム。</p>
       <p class="note">撮った写真は、次の日の 9:00 に ひらく。</p>
     </div>
-    <div class="pass-wrap" data-reveal style="--d:120ms">
-      <div class="pass-tilt" id="passTilt">
-        <i class="pass-back" aria-hidden="true"></i>
-        <div class="pass" role="img" aria-label="Trip の パス。沖縄、12月20日から23日までの 4日間。メンバーは 4人。写真は 毎朝 9:00 に ひらく。">
-          <div class="pass-main" aria-hidden="true">
-            <p class="pass-label">LATTAG · TRIP PASS</p>
-            <p class="pass-place">沖縄</p>
-            <div class="pass-dates">
-              <p><b>12.20</b><span>SUN</span></p>
-              <span class="pass-line"><i>4 DAYS</i></span>
-              <p class="r"><b>12.23</b><span>WED</span></p>
-            </div>
-            <div class="pass-meta">
-              <p><span>FROM</span><b class="hand">たつき</b></p>
-              <p><span>MEMBERS</span><b>4</b></p>
-              <p><span>OPENS</span><b>9:00 DAILY</b></p>
-            </div>
-          </div>
-          <div class="pass-stub" aria-hidden="true">
-            <span class="pass-badge">#</span>
-            <span class="pass-year">2026</span>
-            <span class="pass-code"></span>
-          </div>
-          <i class="pass-glare" aria-hidden="true"></i>
-        </div>
+    <div class="tripcard" id="tripCard" data-reveal style="--d:120ms" role="img" aria-label="Trip の 例。沖縄への 4日間の旅で、4人が 撮った写真が、次の日の 9:00 に 1日ずつ ひらいていく。">
+      <div class="tc-head" aria-hidden="true">
+        <div class="tc-title"><p class="tc-kick">Trip<span>12.20 — 12.23</span></p><p class="tc-name">沖縄</p></div>
+        <p class="tc-members"><i style="--c:#C8F25A">た</i><i style="--c:#F4A6C6">り</i><i style="--c:#F2D675">さ</i><i style="--c:#9AD0F5">ゆ</i><span>4人</span></p>
       </div>
+      <ol class="tc-days" style="--t:2" aria-hidden="true">
+        <li class="tc-day is-open"><p class="tc-date"><b>20</b><span>SUN</span></p><div class="tc-tile" style="--k:0"><img src="assets/img/trip-1a.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#C8F25A">た</i></div><div class="tc-tile" style="--k:1"><img src="assets/img/trip-1b.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#9AD0F5">ゆ</i></div></li>
+        <li class="tc-day is-open"><p class="tc-date"><b>21</b><span>MON</span></p><div class="tc-tile" style="--k:0"><img src="assets/img/trip-2a.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#F4A6C6">り</i></div><div class="tc-tile" style="--k:1"><img src="assets/img/trip-2b.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#F2D675">さ</i></div></li>
+        <li class="tc-day is-sealed is-today"><p class="tc-date"><b>22</b><span>TUE</span></p><div class="tc-tile" style="--k:0"><img src="assets/img/trip-3a.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#9AD0F5">ゆ</i></div><div class="tc-tile" style="--k:1"><img src="assets/img/trip-3b.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#C8F25A">た</i></div></li>
+        <li class="tc-day is-empty"><p class="tc-date"><b>23</b><span>WED</span></p><div class="tc-tile" style="--k:0"><img src="assets/img/trip-4a.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#F4A6C6">り</i></div><div class="tc-tile" style="--k:1"><img src="assets/img/trip-4b.webp" width="450" height="600" alt="" loading="lazy" decoding="async"><i class="tc-lock"><svg aria-hidden="true"><use href="#lt-lock"/></svg>9:00</i><i class="tc-by" style="--c:#F2D675">さ</i></div></li>
+      </ol>
+      <p class="tc-status" aria-hidden="true"><i class="tc-dot"></i><b class="tc-when">12.22 TUE 9:00</b><span class="tc-msg">2日目が ひらきました</span></p>
     </div>
   </div>
 </section>
